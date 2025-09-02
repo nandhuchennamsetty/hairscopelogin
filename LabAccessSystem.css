@@ -1,0 +1,265 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #a2a6a5, #4a6556, #5b5a37);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.input-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+label {
+  display: block;
+  color: white;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 15px 45px 15px 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 1);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 42px;
+  cursor: pointer;
+  color: #777;
+  transition: color 0.3s;
+}
+
+.password-toggle:hover {
+  color: #333;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, #4776e6, #8e54e9);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.error-message {
+  color: #ff6b6b;
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 500;
+  min-height: 24px;
+}
+
+/* Enhanced Lock animation */
+.lock-container {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.lock {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lock-body {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(to right, #4776e6, #8e54e9);
+  border-radius: 15px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.lock-shackle {
+  position: absolute;
+  width: 25px;
+  height: 40px;
+  border: 5px solid #4776e6;
+  border-radius: 0 0 50% 50%;
+  border-top: none;
+  top: -25px;
+  transform-origin: top center;
+}
+
+.lock-keyhole {
+  width: 8px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+/* Sliding doors */
+.doors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.door {
+  flex: 1;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.door.right {
+  transform-origin: right;
+}
+
+/* Lab interior */
+.lab-interior {
+  text-align: center;
+  color: white;
+}
+
+.timer {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 30px 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.exit-btn {
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+  max-width: 200px;
+  margin: 0 auto;
+  
+}
+
+.status-message {
+  color: white;
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes unlock {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes slideRight {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.spin-fade {
+  animation: spin 1.5s linear infinite, fade 1.5s ease-in-out infinite;
+}
+
+.unlock {
+  animation: unlock 0.5s ease-in-out;
+}
+
+.slide-left {
+  animation: slideLeft 0.5s ease-in-out forwards;
+}
+
+.slide-right {
+  animation: slideRight 0.5s ease-in-out forwards;
+}
